@@ -1,25 +1,35 @@
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 
 public class MovieRepository {
     private HashMap<Long, Movie> movies = new HashMap<>();
     private long nextID = 1;
 
-    public Movie addMovies(Movie movie){
+    public void addMovies(Movie movie){
         movie.setId(this.nextID);
         movies.put(nextID, movie);
-        IO.println(movies.values());
         this.nextID++;
 
         IO.println("Filme: " + movie.getTitulo() + " adicionado com sucesso!");
-
-        return movie;
     }
 
-    public String existsById(long id) {
+    public boolean existsById(long id) {
         if(movies.containsKey(id)){
-            return "O ID está na lista!";
+            return true;
         }else{
-            return "O ID não está na lista!";
+            return false;
         }
+    }
+    public List<Movie> getFilms() {
+        List<Movie> lista = new ArrayList<>();
+
+        for(long id = 1; id < nextID; id++){
+            if(movies.containsKey(id)){
+                lista.add(movies.get(id));
+            }
+        }
+
+        return lista;
     }
 }

@@ -14,28 +14,14 @@ public class Movie {
         this.anoLacamento = ano;
         this.nota = nota;
     }
+    public Movie(){
 
-    public void addGenero(){
-        Scanner leitor = new Scanner(System.in);
-        IO.println("Qual o genero do filme ?");
-
-        for(int i = 0; i < Generos.values().length; i++){
-            System.out.println((i+1) + "- " + Generos.values()[i]);
-        }
-
-        IO.print("Escolha uma das opcoes acima: ");
-        int valor = leitor.nextInt();
-        leitor.nextLine();
-
-        setGenero(Generos.values()[valor-1]);
-
-        leitor.close();
     }
 
     @Override
     public String toString() {
-        return "|ID: " + this.id + " |Titulo: " + this.titulo + " |Diretor: " + this.diretor +
-                " |Ano: " + this.anoLacamento + " |Genero: " + this.genero + " |Nota: " + this.nota;
+        return "[ID: " + this.id + " |Titulo: " + this.titulo + " |Diretor: " + this.diretor +
+                " |Ano: " + this.anoLacamento + " |Genero: " + this.genero + " |Nota: " + this.nota + "]";
     }
 
     public long getId() {
