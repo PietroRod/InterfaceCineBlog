@@ -4,7 +4,7 @@ import java.util.List;
 
 public class MovieRepository {
     private HashMap<Long, Movie> movies = new HashMap<>();
-    private long nextID = 1;
+    private long nextID = 0;
 
     public void addMovies(Movie movie){
         movie.setId(this.nextID);
@@ -24,9 +24,19 @@ public class MovieRepository {
     public List<Movie> getFilms() {
         List<Movie> lista = new ArrayList<>();
 
-        for(long id = 1; id < nextID; id++){
+        for(long id = 0; id < nextID; id++){
             if(movies.containsKey(id)){
                 lista.add(movies.get(id));
+            }
+        }
+        return lista;
+    }
+    public List<Movie> removeFilms(long id){
+        List<Movie> lista = new ArrayList<>();
+        movies.remove(id);
+        for(long i = 0; i < nextID; i++){
+            if(movies.containsKey(i)){
+                lista.add(movies.get(i));
             }
         }
 

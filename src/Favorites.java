@@ -1,38 +1,42 @@
-import java.util.HashSet;
-import java.util.LinkedHashSet;
-import java.util.Set;
+import java.util.*;
 
 public class Favorites{
-    private Set<Long> favoritesID = new LinkedHashSet<>();;
+    private List<Movie> favoritesID = new ArrayList<>();;
     private final MovieRepository repository;
+    private final Scanner leitor = new Scanner(System.in);
+    private Set<Long> index = new HashSet<>();
 
     public Favorites(MovieRepository repository) {
         this.repository = repository;
     }
-    public void addFavorites(long id){
-        if(repository.existsById(id)){
-            IO.println("ID encontrado!");
-            if(favoritesID.contains(id)){
-                IO.println("O filme ja está favoritado!");
-            }else{
-                favoritesID.add(id);
-                IO.println("Filme adicionado aos favoritos com sucesso!");
-            }
+
+    public void addFavorites(Movie movie, long id){
+        if(index.contains(id)){
+            IO.println("O filme ja está favoritado!");
         }else{
-            IO.println("O ID nao esta na lista!");
+            favoritesID.add(movie);
+            index.add(id);
+            IO.println("Filme adicionado aos favoritos com sucesso!");
         }
     }
     public void removeFavorites(long id){
         if(favoritesID.contains(id)){
             favoritesID.remove(id);
+            index.remove(id);
             IO.println("ID - " + id + " removido com sucesso!");
         }else{
             IO.println("O ID nao esta favoritado, não é possível remove-lo!");
         }
     }
-    public void getFavorites(){
-        for(long filmes : favoritesID){
-            IO.println("ID filme - " + filmes);
+    public List<Movie> getFavorites(){
+        if(favoritesID != null){
+            for(int i = 0; i < favoritesID.size(); i++){
+                favoritesID.get(i);
+            }
+            return favoritesID;
+        }else{
+            IO.println("Nenhum filme encontrado!");
+            return null;
         }
     }
 }

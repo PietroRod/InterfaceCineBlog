@@ -1,3 +1,4 @@
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
@@ -34,12 +35,17 @@ public class MenuHandler{
             switch(opcao){
                 case 1 -> addFilm();
                 case 2 -> listFilms();
+                case 3 -> searchFilms();
+//                case 4 ->
+                case 5 -> removeFilm();
+                case 6 -> addFavorites();
+                case 7 -> getFavorites();
+                case 8 -> removeFavorites();
                 case 0 -> System.exit(0);
             }
-
         }
     }
-    public void addFilm(){
+    private void addFilm(){
         Movie film = new Movie();
 
         IO.println("Qual nome do filme ?");
@@ -80,7 +86,7 @@ public class MenuHandler{
         int opcao = Integer.parseInt(leitor.nextLine());
         film.setGenero(Generos.values()[opcao-1]);
     }
-    public void listFilms(){
+    private void listFilms(){
         List<Movie> filmes = Repositorio.getFilms();
         if(filmes.isEmpty()){
             IO.println("Nenhum filme cadastrado.");
@@ -91,5 +97,50 @@ public class MenuHandler{
             IO.println(filme);
         }
         IO.println("");
+    }
+    private void searchFilms(){
+        IO.println("Informe o ID do filme que deseja buscar: ");
+        IO.print("- ");
+        long id = Long.parseLong(leitor.nextLine());
+        if(Repositorio.existsById(id)){
+            List<Movie> filmes = Repositorio.getFilms();
+            IO.println("Filme - " + filmes.get((int)id));
+        }else{
+            IO.println("O filme que está procurando, não existe!");
+        }
+    }
+    private void removeFilm(){
+        IO.println("Informe o ID do filme que deseja remover: ");
+        IO.print("- ");
+        long id = Long.parseLong(leitor.nextLine());
+        if(Repositorio.existsById(id)){
+            List<Movie> filmes = Repositorio.removeFilms(id);
+            IO.println("Filme removido com sucesso!");
+        }else{
+            IO.println("O filme que está procurando, não existe!");
+        }
+    }
+    private void addFavorites(){
+        List<Movie> lista = new ArrayList<>();
+        List<Movie> listaRepo = Repositorio.getFilms();
+
+        IO.println("Informe o ID do filme que deseja adicionar aos favoritos: ");
+        IO.print("- ");
+        int id = Integer.parseInt(leitor.nextLine());
+        lista.add(listaRepo.get(id));
+
+        this.Favoritos.addFavorites(lista.get(id), id);
+    }
+    private void removeFavorites(){
+        IO.println("Informe o ID do filme que deseja adicionar aos favoritos: ");
+        IO.print("- ");
+        long id = Long.parseLong(leitor.nextLine());
+        this.Favoritos.removeFavorites(id);
+    }
+    private void getFavorites(){
+        List<Movie> filmes = this.Favoritos.getFavorites();
+        for(int i = 0; i < filmes.size(); i++){
+            IO.println(filmes.get(i));
+        }
     }
 }

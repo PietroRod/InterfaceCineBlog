@@ -6,7 +6,8 @@ public enum Generos {
     TERROR("Terror"),
     SUSPENSE("Suspense"),
     FANTASIA("Fantasia"),
-    MISTERIO("Misterio");
+    MISTERIO("Misterio"),
+    ANIMACAO("Animacao");
 
     private final String nome;
 
