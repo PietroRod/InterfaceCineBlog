@@ -20,8 +20,13 @@ public class Favorites{
         }
     }
     public void removeFavorites(long id){
-        if(favoritesID.contains(id)){
-            favoritesID.remove(id);
+        if(index.contains(id)){
+            for(int i = 0; i < favoritesID.size(); i++){
+                if(favoritesID.get(i).getId() == id){
+                    favoritesID.remove(i);
+                    break;
+                }
+            }
             index.remove(id);
             IO.println("ID - " + id + " removido com sucesso!");
         }else{

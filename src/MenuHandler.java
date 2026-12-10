@@ -36,7 +36,7 @@ public class MenuHandler{
                 case 1 -> addFilm();
                 case 2 -> listFilms();
                 case 3 -> searchFilms();
-//                case 4 ->
+                case 4 -> editFilm();
                 case 5 -> removeFilm();
                 case 6 -> addFavorites();
                 case 7 -> getFavorites();
@@ -103,11 +103,76 @@ public class MenuHandler{
         IO.print("- ");
         long id = Long.parseLong(leitor.nextLine());
         if(Repositorio.existsById(id)){
-            List<Movie> filmes = Repositorio.getFilms();
-            IO.println("Filme - " + filmes.get((int)id));
+            for(Movie filme : Repositorio.getFilms()){
+                if(filme.getId() == id){
+                    IO.println("Filme - " + filme);
+                }
+            }
         }else{
             IO.println("O filme que está procurando, não existe!");
         }
+    }
+    private void editFilm(){
+        IO.println("Informe o ID do filme que deseja editar: ");
+        IO.print("- ");
+        long id = Long.parseLong(leitor.nextLine());
+
+        Movie film = null;
+        for(Movie filme : Repositorio.getFilms()){
+            if(filme.getId() == id){
+                film = filme;
+            }
+        }
+
+        if(film == null){
+            IO.println("O filme que está procurando, não existe!");
+            return;
+        }
+
+        IO.println(film);
+        IO.println("O que deseja alterar?\n" +
+                "1- Titulo\n" +
+                "2- Diretor\n" +
+                "3- Ano de lancamento\n" +
+                "4- Genero\n" +
+                "5- Nota\n" +
+                "0- Cancelar");
+        IO.print("- ");
+        int opcao = Integer.parseInt(leitor.nextLine().trim());
+
+        switch(opcao){
+            case 1 -> {
+                IO.println("Qual o novo nome do filme ?");
+                IO.print("- ");
+                film.setTitulo(leitor.nextLine());
+            }
+            case 2 -> {
+                IO.println("Qual o novo nome do diretor ?");
+                IO.print("- ");
+                film.setDiretor(leitor.nextLine());
+            }
+            case 3 -> {
+                IO.println("Qual o novo ano de lancamento ?");
+                IO.print("- ");
+                film.setAnoLacamento(Integer.parseInt(leitor.nextLine()));
+            }
+            case 4 -> addGener(film);
+            case 5 -> {
+                IO.println("Qual a nova nota IMDB ?");
+                IO.print("- ");
+                film.setNota(Double.parseDouble(leitor.nextLine()));
+            }
+            case 0 -> {
+                return;
+            }
+            default -> {
+                IO.println("Opcao invalida!");
+                return;
+            }
+        }
+
+        IO.println("Filme atualizado com sucesso!");
+        IO.println(film);
     }
     private void removeFilm(){
         IO.println("Informe o ID do filme que deseja remover: ");
@@ -121,15 +186,18 @@ public class MenuHandler{
         }
     }
     private void addFavorites(){
-        List<Movie> lista = new ArrayList<>();
-        List<Movie> listaRepo = Repositorio.getFilms();
-
         IO.println("Informe o ID do filme que deseja adicionar aos favoritos: ");
         IO.print("- ");
         int id = Integer.parseInt(leitor.nextLine());
-        lista.add(listaRepo.get(id));
-
-        this.Favoritos.addFavorites(lista.get(id), id);
+        if(Repositorio.existsById(id)){
+            for(Movie filme : Repositorio.getFilms()){
+                if(filme.getId() == id){
+                    this.Favoritos.addFavorites(filme, id);
+                }
+            }
+        }else{
+            IO.println("O filme que está procurando, não existe!");
+        }
     }
     private void removeFavorites(){
         IO.println("Informe o ID do filme que deseja adicionar aos favoritos: ");
